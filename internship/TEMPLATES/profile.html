@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Welcome to your profile, {{ username }}!</h2>
+    <p>This is a protected page. Only logged-in users can see this.</p>
+    
+    <button onclick="logout()">Logout</button>
+
+   <script>
+        async function logout() {
+            try {
+                // Send a POST request to the logout API
+                const response = await fetch('/api/logout', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    // Redirect the browser back to the login page
+                    window.location.href = '/login';
+                } else {
+                    alert("Failed to log out.");
+                }
+            } catch (error) {
+                console.error("Error logging out:", error);
+            }
+        }
+    </script>
+</body>
+</html>
